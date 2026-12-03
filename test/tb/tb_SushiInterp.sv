@@ -31,7 +31,7 @@ module tb_SushiInterp;
 
     initial begin
         $dumpfile("vcd/SushiInterp.vcd");
-        $dumpvars(0);
+        $dumpvars(0, tb_SushiInterp);
         t_rst = 1;
         t_stall = 0;
         t_start = 0;

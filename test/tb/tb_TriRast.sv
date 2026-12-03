@@ -67,7 +67,7 @@ module tb_TriRast;
     integer fd; integer i, j;
     initial begin
         $dumpfile("vcd/TriRast.vcd");
-        $dumpvars(0);
+        $dumpvars(0, tb_TriRast);
 
         t_rst = 1'b1;
         t_v0x = 10;  t_v0y = 120;  t_a0 = 4'd0;
