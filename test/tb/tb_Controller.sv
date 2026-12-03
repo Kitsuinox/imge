@@ -8,7 +8,7 @@ module tb_Controller;
     logic ras_busy, inp_busy;
 
     logic [2:0] w_c0, w_c1, w_c2;
-    logic rd_cq, issue_triangle;
+    logic rd_cq, issue_triangle, qstall;
 
     logic [7:0] v0x, v0y; logic[7:0] v0a;
     logic [7:0] v1x, v1y; logic[7:0] v1a;
@@ -60,10 +60,18 @@ module tb_Controller;
         q.push_back(4);
         q.push_back(5);
 
+        @(posedge clk);
+
+        while(!qstall) @(posedge clk);
+
+        @(posedge clk);
+        @(posedge clk);
+        @(posedge clk);
+
+
         q.push_back(6);
         q.push_back(7);
         q.push_back(8);
-
         @(posedge clk);
 
         while(!cq_empty) @(posedge clk);
