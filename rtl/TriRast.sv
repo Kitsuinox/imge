@@ -10,7 +10,6 @@ module TriRast # (
     input signed [PosWidth-1:0] v1x, v1y,
     input signed [PosWidth-1:0] v2x, v2y,
 
-    output logic [PosWidth*2-1:0] d0, d1, d2,
     output logic [PosWidth*2-1:0] w0, w1, w2, wt,
     output logic [PosWidth-1:0] x, y,
     output logic in_area, busy
@@ -57,6 +56,12 @@ module TriRast # (
     always_ff @(posedge clk or posedge rst) begin
         if(rst) begin
             state <= IDLE;
+            x <= 0;
+            y <= 0;
+            w0 <= -1;
+            w1 <= -1;
+            w2 <= -1;
+            entered <= 0;
         end else begin
             case (state)
                 IDLE: begin
